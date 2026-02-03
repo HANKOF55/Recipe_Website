@@ -1,0 +1,237 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: poppins;
+}
+
+:root {
+    --light-bubble : #5BBCFF;
+    --yellow-skin : #FFFAB7;
+    --baby-pink : #FFD1E3;
+    --mudy-bubble : #7EA1FF;
+    --buddy-bubble: #A2D2FF;
+    --baby-purple: #CDB4DB;
+    --father-pink: #FFAFCC;
+    --mother-pink: #FFC8DD;
+}
+
+body{
+    height: 100vh;
+    width: 100wh;
+    background-color: var(--yellow-skin);
+}
+
+.header{
+    height: 100%;
+    width: 100%;
+}
+
+.nav-bar{
+    width: 100%;
+    height: 13%;
+    background-color: var(--mudy-bubble);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;    
+}
+
+.nav-bar h1{
+    text-transform: uppercase;
+    color: whitesmoke;
+    caret-color: transparent;
+}
+
+.nav-bar h1{
+    cursor: pointer;
+}
+
+.nav-bar h1,form{
+    margin: 2rem;
+}
+
+#search-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-bar{
+    padding: .8rem 2rem;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+    font-weight: 500;
+    flex-grow: 1;
+    margin-right: 8px;
+}
+
+.search-btn{
+    padding: .6rem;
+    border: none;
+    border-radius: 17px;
+    background-color: var(--father-pink);
+    font-weight: 550;
+    transition: 0.1s ease-in ;
+}
+
+.search-btn:hover{  
+    background-color: var(--mother-pink);
+    cursor: pointer;
+}
+
+@media screen and (max-width: 600px){
+    .search-bar{
+        width: 85%;
+    }
+    .nav-bar{
+        flex-direction: column;
+        height: 25%;
+    }
+    #search-container{
+        margin-top: 0;
+        margin-left: 15px;
+        margin-right: 15px;
+        margin-bottom: 20px;
+    }
+    .nav-bar h1{
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    .recipie-container h2 {
+        caret-color: transparent;
+        font-size:large;
+    }
+}
+
+/* Text-of-Area-Where-Recipie-Data-Will-Be-Shown */
+.recipie-container{
+    text-align: center;
+    margin: 10px auto;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+
+/* recipie-card-style-Start (inside which api's data shows) */
+.recipie {
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    border: none;
+    border-radius: 15px;
+    padding: 2rem;
+    caret-color: transparent;
+    height: 400px;
+    box-shadow: 0px 0px 20px 5px rgb(255, 213, 135);
+    /* box-shadow: 0px 0px 20px 5px rgb(255, 175, 169); */
+    min-width: 350px;
+}
+
+@media (max-width: 640px){
+    .recipie {
+        min-width: 90vw;
+        height: 400px;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.meal-category{
+    font-size: medium;
+    font-weight: 600;
+    margin: 0 auto;
+    color: rgb(74, 74, 74);
+}
+
+.meal-img{
+    height: 13rem;
+    width: 13rem;
+    border: 2px solid var(--father-pink);
+    padding: 5px;
+    border-radius: 50%;
+    align-self: center;
+}
+
+/* recipie-card-style-End */
+
+
+/* View-Recipie-Button-Style-Start */
+.recipie button{
+    margin-left: 50%;
+    transform: translateX(-50%);
+    width: 10rem;
+    padding: 6px 0px;
+    background-color: rgb(255, 208, 122);
+    border: none;
+    border-radius: 20\px;
+    transition: .1s ease-in;
+}
+
+/* .view-btn{
+    margin-top: 0; 
+    background-color: white;
+} */
+
+.recipie button:hover{
+    background-color: rgb(255, 221, 158);
+    cursor: pointer;
+}
+
+/* View-Recipie-Button-Style-End */
+
+.recipie-close-button{
+    visibility: inherit;
+    padding: 10px 10px;
+    width: 2.1rem;
+    height: 2.2rem;
+    align-self: flex-end;
+    text-align: center;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--father-pink);
+}
+
+/* Recipie-popup-Card-Style-Start */
+
+.recipiepopup{
+    position: fixed;
+    top:50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    visibility:hidden;
+    
+    background-color: rgba(255, 255, 255, 0.623);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: none;
+    border-radius: 15px;
+    padding: 2rem;
+    caret-color: transparent;
+    min-width: 350px;
+    max-width: 500px;
+    max-height: 80vh;
+}
+
+.recipie-details{
+    overflow: auto;
+    width:100%;
+    height: 100%;
+}
+
+.wrapper div{
+    border: none;
+    border-radius: 15px;
+    background-color: (--father-pink);
+    padding: 1rem;
+    color: black;
+    width: 90%;
+    height: 80%;
+}
+
